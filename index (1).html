@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ColorPlay Studio - Belajar Teori Warna & Mixing Cat</title>
+<meta name="description" content="Belajar teori warna dan pencampuran cat lewat praktik langsung, kuis, XP, dan achievement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF8EC;--coral:#FF7A6B;--sun:#FFD35C;--mint:#8EDDC0;--lav:#C9B6FF;--ink:#2B2340;--mut:#6B6480;--line:#EADCC2;--r:22px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 16px/1.55 Nunito,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:Poppins,Nunito,sans-serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:1.9rem}h2{font-size:1.35rem}h3{font-size:1.1rem}
+#app{display:flex;min-height:100vh}
+nav{width:220px;padding:20px 14px;position:sticky;top:0;height:100vh;background:#fff;border-right:2px solid var(--line);flex-shrink:0}
+.logo{font-size:1.2rem;font-weight:700;padding:4px 10px 18px;display:flex;gap:8px;align-items:center}
+.logo i{width:12px;height:12px;border-radius:50%;display:inline-block}
+nav button{display:flex;gap:10px;width:100%;text-align:left;padding:11px 14px;border:0;background:none;border-radius:14px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;margin-bottom:4px}
+nav button.on{background:var(--sun)}
+main{flex:1;padding:28px;max-width:960px;margin:0 auto;width:100%;min-width:0}
+.btn{background:var(--coral);color:var(--ink);border:0;border-radius:999px;padding:12px 26px;font:700 16px Poppins,sans-serif;cursor:pointer;box-shadow:0 4px 0 #D95A4A;margin:4px 6px 8px 0}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #D95A4A}
+.btn.alt{background:#fff;box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+.btn.mint{background:var(--mint);box-shadow:0 4px 0 #5DBF9C}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.card{background:#fff;border-radius:var(--r);padding:20px;box-shadow:0 3px 0 var(--line);margin-bottom:16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.grid .card{margin:0}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.row>div{flex:1;min-width:150px}
+.sw{height:96px;border-radius:16px;border:2px solid rgba(43,35,64,.12);margin-bottom:8px}
+.dot{width:60px;height:60px;border-radius:50%;display:inline-block;border:2px solid rgba(0,0,0,.1);margin:0 6px 6px 0}
+.dot.s{width:26px;height:26px;margin:0}
+.mut{color:var(--mut);font-size:.92rem}
+.bar{height:12px;background:#F0E4CF;border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--coral);border-radius:99px;transition:width .4s}
+.tag{display:inline-block;padding:3px 12px;border-radius:99px;font-size:.82rem;font-weight:800;background:var(--sun)}
+.opt{display:block;width:100%;text-align:left;padding:14px 16px;margin-bottom:10px;border:2px solid var(--line);border-radius:16px;background:#fff;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.opt.ok{background:#CFF3E3;border-color:#3BB38A}.opt.bad{background:#FFD9D4;border-color:#E0584A}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts .opt{padding:0;overflow:hidden;margin:0}.opts .sw{height:110px;margin:0;border:0;border-radius:0}
+.lock{opacity:.55}
+.sl{display:grid;grid-template-columns:26px 110px 1fr 48px;gap:10px;align-items:center;margin-bottom:12px}
+.sl input{width:100%;accent-color:var(--coral)}
+.note{background:#F4EEFF;border-radius:14px;padding:12px 16px;font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:99px;z-index:30;max-width:90vw}
+.modal{position:fixed;inset:0;background:rgba(43,35,64,.55);display:flex;align-items:center;justify-content:center;z-index:20;padding:20px}
+.modal .card{text-align:center;max-width:380px;animation:pop .5s}
+.big{font-size:3.5rem}
+.hero{background:linear-gradient(135deg,var(--lav),var(--mint));border-radius:28px;padding:28px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.hero>div{flex:1;min-width:220px}
+.badge{text-align:center;padding:14px}.badge .big{font-size:2.6rem}.badge.off{opacity:.35;filter:grayscale(1)}
+input[type=text]{font:inherit;padding:10px 14px;border:2px solid var(--line);border-radius:14px;width:100%;max-width:300px}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media(max-width:800px){
+#app{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;top:auto;width:auto;height:auto;display:flex;padding:6px;z-index:10;border-right:0;border-top:2px solid var(--line)}
+.logo{display:none}
+nav button{flex-direction:column;align-items:center;gap:0;font-size:11px;padding:6px 2px;text-align:center;margin:0;flex:1}
+main{padding:18px 16px 96px}
+.sl{grid-template-columns:26px 1fr 44px}.sl .nm{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><nav id="nav" aria-label="Navigasi utama"></nav><main id="main"></main></div>
+<script>
+/* ---------- Data ---------- */
+const PAINTS={red:["Merah","#D7263D"],yellow:["Kuning","#F6C90E"],blue:["Biru","#2A6FDB"],white:["Putih","#FFFFFF"],black:["Hitam","#1B1B1B"],brown:["Cokelat","#7B4B2A"],ochre:["Kuning Ochre","#CC8E1A"]};
+const TARGETS=[
+{n:"Oranye",r:{red:50,yellow:50}},
+{n:"Hijau",r:{blue:50,yellow:50}},
+{n:"Ungu",r:{red:50,blue:50}},
+{n:"Terracotta",r:{red:60,ochre:30,brown:10}},
+{n:"Sage Green",r:{blue:15,yellow:30,white:45,brown:10}},
+{n:"Dusty Pink",r:{red:20,white:70,brown:10}},
+{n:"Mustard",r:{yellow:60,ochre:30,brown:10}}];
+const MODS=[
+{t:"Color Fundamentals",d:"Warna primer, sekunder, dan tersier",c:"#FF7A6B",e:"🎨",tg:0,
+pages:[
+{h:"Apa itu warna?",b:"Warna adalah kesan yang ditangkap mata saat cahaya memantul dari sebuah benda. Dalam seni lukis, warna dipakai untuk membangun suasana, kedalaman, dan perhatian.",sw:["#FF7A6B","#FFD35C","#8EDDC0","#C9B6FF"]},
+{h:"Warna primer",b:"Merah, kuning, dan biru disebut warna primer. Ketiganya tidak bisa dibuat dari campuran warna lain, dan menjadi dasar semua campuran.",sw:["#D7263D","#F6C90E","#2A6FDB"]},
+{h:"Warna sekunder dan tersier",b:"Campuran dua warna primer menghasilkan warna sekunder: merah + kuning = oranye, biru + kuning = hijau, merah + biru = ungu. Campuran warna primer dengan sekunder di sebelahnya menghasilkan warna tersier, misalnya kuning-hijau.",sw:["#E3A52A","#6C9D5D","#7E4A87"]}],
+quiz:[
+{q:"Manakah yang termasuk warna primer?",o:["Hijau","Merah","Oranye","Ungu"],a:1,e:"Primer: merah, kuning, biru."},
+{q:"Merah + kuning menghasilkan warna…",o:["Hijau","Ungu","Oranye","Cokelat"],a:2,e:"Merah dan kuning menghasilkan oranye."},
+{q:"Biru + kuning menghasilkan warna…",o:["Hijau","Ungu","Oranye","Abu-abu"],a:0,e:"Biru dan kuning menghasilkan hijau."}]},
+{t:"Tint, Shade & Tone",d:"Mengatur terang dan gelap warna",c:"#8EDDC0",e:"🖌️",tg:5,
+pages:[
+{h:"Tint: tambah putih",b:"Menambahkan putih membuat warna lebih terang dan lembut. Hasilnya disebut tint, misalnya merah menjadi pink.",sw:["#D7263D","#E8808C","#F5C8CE"]},
+{h:"Shade dan tone",b:"Menambahkan hitam menghasilkan shade yang lebih gelap. Menambahkan abu-abu atau sedikit cokelat menghasilkan tone yang lebih kalem, seperti dusty pink. Tambahkan warna gelap sedikit demi sedikit karena daya warnanya kuat.",sw:["#D7263D","#8A1A28","#C48A90"]}],
+quiz:[
+{q:"Menambah putih pada sebuah warna menghasilkan…",o:["Shade","Tint","Warna primer","Warna tersier"],a:1,e:"Putih membuat warna lebih terang: itu disebut tint."},
+{q:"Untuk membuat warna lebih gelap (shade), tambahkan…",o:["Hitam sedikit demi sedikit","Putih","Kuning","Air saja"],a:0,e:"Hitam sangat kuat, jadi tambahkan sedikit demi sedikit."},
+{q:"Dusty pink dibuat dari merah dengan banyak putih dan…",o:["Biru murni","Sedikit cokelat","Hijau terang","Kuning terang"],a:1,e:"Sedikit cokelat membuat pink lebih kalem (dusty)."}]},
+{t:"Warna Bumi (Earth Tones)",d:"Terracotta, mustard, dan teman-temannya",c:"#C9B6FF",e:"🏺",tg:3,
+pages:[
+{h:"Mengenal earth tones",b:"Warna bumi adalah warna hangat dan kalem seperti terracotta, mustard, dan cokelat. Warna ini sering dibuat dengan mencampur merah, ochre, dan cokelat.",sw:["#C75B3A","#CC8E1A","#7B4B2A"]},
+{h:"Resep terracotta",b:"Resep awal terracotta: 60% merah, 30% kuning ochre, 10% cokelat. Anggap resep sebagai titik awal, lalu sesuaikan dengan mata. Ingat, cat asli bisa berbeda dari simulasi karena tiap pigmen punya karakter sendiri.",sw:["#D7263D","#CC8E1A","#7B4B2A"]}],
+quiz:[
+{q:"Terracotta dalam simulasi ini dominan dibuat dari…",o:["Merah","Biru","Putih","Hitam"],a:0,e:"Resepnya 60% merah, 30% ochre, 10% cokelat."},
+{q:"Mengapa hasil cat asli bisa berbeda dari simulasi digital?",o:["Cat asli tidak bisa dicampur","Tiap pigmen punya karakter berbeda","Layar selalu salah","Tidak ada alasan"],a:1,e:"Karakter pigmen berbeda-beda, jadi simulasi hanya perkiraan."},
+{q:"Cokelat dalam campuran berfungsi untuk…",o:["Membuat warna lebih neon","Meredupkan dan menghangatkan warna","Membuat warna transparan","Menjadikannya biru"],a:1,e:"Cokelat meredupkan warna sehingga terasa lebih natural."}]}];
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s);
+const hex=c=>"#"+c.map(x=>x.toString(16).padStart(2,"0")).join("");
+function mix(r){let t=0,c=[0,0,0];for(const k in r){const v=r[k];if(!v)continue;t+=v;const h=PAINTS[k][1];for(let i=0;i<3;i++)c[i]+=v*parseInt(h.substr(1+i*2,2),16)}return t?c.map(x=>Math.round(x/t)):null}
+const sim=(a,b)=>Math.max(0,Math.round(100-Math.sqrt(a.reduce((s,x,i)=>s+(x-b[i])**2,0))/441*220));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const recText=r=>Object.keys(r).filter(k=>r[k]).map(k=>r[k]+"% "+PAINTS[k][0]).join(", ");
+const sws=a=>a.map(c=>`<span class="dot" style="background:${c}"></span>`).join("");
+TARGETS.forEach(t=>t.rgb=mix(t.r));
+
+/* ---------- State (disimpan di browser) ---------- */
+const KEY="colorplay_v1";
+let S={xp:0,done:[],colors:[],got:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const lvl=()=>Math.floor(S.xp/100)+1;
+const pct=()=>Math.round(S.done.length/MODS.length*100);
+const nextMod=()=>MODS.findIndex((m,i)=>!S.done.includes(i));
+const addXP=n=>{S.xp+=n;save()};
+let V={v:"home"};
+function go(v,o){V=Object.assign({v},o||{});render();scrollTo(0,0)}
+function toast(t){const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+const BADGES=[
+{n:"First Color",e:"🌈",d:"Selesaikan modul pertama",ok:()=>S.done.length>=1},
+{n:"Color Collector",e:"🖼️",d:"Simpan 3 warna",ok:()=>S.colors.length>=3},
+{n:"Mixing Master",e:"🏆",d:"Selesaikan semua modul",ok:()=>S.done.length===MODS.length}];
+
+/* ---------- Views ---------- */
+const NAV=[["home","🏠","Home"],["modules","📚","Modul"],["lab","🧪","Lab"],["practice","🎯","Practice"],["colors","🎨","Warna"],["profile","🏅","Profil"]];
+const NAVMAP={learn:"modules",quiz:"modules",result:"modules",match:"practice",detail:"colors"};
+function renderNav(){const cur=NAVMAP[V.v]||(V.v==="lab"&&V.practice?"practice":V.v);
+$("#nav").innerHTML=`<div class="logo"><i style="background:#FF7A6B"></i><i style="background:#FFD35C"></i><i style="background:#8EDDC0"></i>ColorPlay</div>`+NAV.map(n=>`<button data-a="nav" data-v="${n[0]}" class="${cur===n[0]?"on":""}"${cur===n[0]?' aria-current="page"':""}><span aria-hidden="true">${n[1]}</span>${n[2]}</button>`).join("")}
+
+function home(){const n=nextMod(),first=!S.xp&&!S.done.length;
+const daily=TARGETS[new Date().getDate()%TARGETS.length];
+return `<div class="hero"><div><h1>Ready to explore colors?</h1><p>Belajar warna dengan mencoba langsung. Satu materi, satu praktik, satu kuis.</p>
+<button class="btn" data-a="cont">${first?"Start Learning":n<0?"Lihat Semua Modul":"Continue Learning"}</button></div>
+<svg width="170" height="150" viewBox="0 0 170 150" aria-hidden="true"><path d="M85 8C38 8 6 40 8 80c2 38 34 62 70 62 18 0 22-12 12-22-8-10 0-22 14-22h26c24 0 40-14 40-36C170 32 134 8 85 8z" fill="#FFF8EC" stroke="#2B2340" stroke-width="4"/><circle cx="50" cy="55" r="13" fill="#FF7A6B"/><circle cx="88" cy="38" r="13" fill="#FFD35C"/><circle cx="124" cy="58" r="13" fill="#2A6FDB"/><circle cx="46" cy="100" r="13" fill="#8EDDC0"/></svg></div>
+<div class="grid"><div class="card"><h3>Progres belajar</h3><div class="mut">Level ${lvl()} · ${S.xp} XP</div><div class="bar"><i style="width:${S.xp%100}%"></i></div><div class="mut">${S.done.length} dari ${MODS.length} modul selesai (${pct()}%)</div></div>
+<div class="card"><h3>Daily Color Challenge</h3><p class="mut">Hari ini: buat warna <b>${daily.n}</b> tanpa resep.</p><button class="btn mint" data-a="daily">Coba Sekarang</button></div>
+<div class="card"><h3>Mixing Lab</h3><p class="mut">Eksperimen bebas dengan slider cat.</p><button class="btn alt" data-a="nav" data-v="lab">Buka Mixing Lab</button></div></div>
+<h2 style="margin-top:20px">Perjalanan belajar</h2><div class="row">${MODS.map((m,i)=>`<div class="card" style="border-top:8px solid ${m.c}"><b>${m.e} ${m.t}</b><div class="mut">${S.done.includes(i)?"✅ Selesai":i===n?"▶ Berikutnya":"Belum dimulai"}</div></div>`).join("")}</div>`}
+
+function modules(){const n=nextMod();
+return `<h1>Learning Modules</h1><p class="mut">Selesaikan materi, praktik, lalu kuis untuk membuka modul berikutnya.</p><div class="grid">${MODS.map((m,i)=>{
+const done=S.done.includes(i),open=done||i===0||S.done.includes(i-1);
+return `<div class="card ${open?"":"lock"}" style="border-top:10px solid ${m.c}"><div class="big" aria-hidden="true">${m.e}</div><h3>Level ${i+1}: ${m.t}</h3><p class="mut">${m.d}</p><span class="tag">${done?"✅ Selesai":open?"Tersedia":"🔒 Terkunci"}</span><div style="margin-top:10px"><button class="btn${open?"":" alt"}" data-a="open" data-m="${i}">${done?"Ulangi":open?"Mulai":"Terkunci"}</button></div></div>`}).join("")}</div>`}
+
+function learn(){const m=MODS[V.m],p=m.pages[V.p],last=V.p===m.pages.length-1;
+return `<button class="btn alt" data-a="prev">← Back</button><h2>${m.t}</h2><div class="bar" role="progressbar" aria-valuenow="${V.p+1}" aria-valuemax="${m.pages.length}"><i style="width:${(V.p+1)/m.pages.length*100}%"></i></div><div class="mut">Bagian ${V.p+1} dari ${m.pages.length}</div>
+<div class="card" style="margin-top:12px"><h1>${p.h}</h1><div>${sws(p.sw)}</div><p style="max-width:62ch">${p.b}</p></div>
+${last?`<button class="btn" data-a="prac">Start Practice</button>`:`<button class="btn" data-a="nextp">Next</button>`}`}
+
+function startLab(t,guided,practice,m){V={v:"lab",t:{n:t.n,r:t.r,rgb:mix(t.r)},a:guided?Object.assign({},t.r):{},guided,practice,m};render();scrollTo(0,0)}
+function lab(){const t=V.t,A=V.a;
+return `<h1>${V.practice?"Practice":"Mixing Lab"}</h1>
+${V.m==null?`<label class="mut">Pilih target: <select id="tsel">${TARGETS.map((x,i)=>`<option value="${i}" ${x.n===t.n?"selected":""}>${x.n}</option>`).join("")}</select></label>`:""}
+<div class="card row" style="margin-top:12px"><div><div class="sw" style="background:${hex(t.rgb)}"></div><b>Target: ${t.n}</b><div class="mut">${V.guided?"Resep awal: "+recText(t.r):"Tentukan komposisi sendiri"}</div></div>
+<div><div class="sw" id="pv"></div><b>Hasil campuran</b><div class="mut" id="pp"></div></div></div>
+<div class="card">${Object.keys(PAINTS).map(k=>`<label class="sl"><span class="dot s" style="background:${PAINTS[k][1]}"></span><span class="nm">${PAINTS[k][0]}</span><input type="range" min="0" max="100" value="${A[k]||0}" data-k="${k}" aria-label="${PAINTS[k][0]}"><b id="p_${k}"></b></label>`).join("")}</div>
+<div id="fb" role="status"></div>
+${V.practice?`<button class="btn" data-a="sub">Submit</button>`:`<button class="btn" data-a="cmp">Compare Color</button>`}<button class="btn mint" data-a="sv">Save Color</button><button class="btn alt" data-a="rs">Reset</button>
+${V.m!=null?`<button class="btn alt" data-a="quiz">Lanjut ke Quiz →</button>`:""}
+<p class="note">Simulasi ini hanya perkiraan visual. Cat asli bisa menghasilkan warna berbeda karena tiap pigmen punya karakter sendiri, jadi gunakan resep sebagai panduan awal.</p>`}
+function upd(){const A=V.a,m=mix(A),t=Object.values(A).reduce((a,b)=>a+b,0);
+$("#pv").style.background=m?hex(m):"#eee";
+for(const k in PAINTS)$("#p_"+k).textContent=t?Math.round((A[k]||0)/t*100)+"%":"0%";
+$("#pp").textContent=m?hex(m).toUpperCase():"Geser slider untuk mulai"}
+function advice(m,t){const lm=(m[0]+m[1]+m[2])/3,lt=(t[0]+t[1]+t[2])/3;
+if(lm-lt>14)return "Hasil terlalu terang. Tambahkan sedikit hitam atau cokelat.";
+if(lt-lm>14)return "Hasil terlalu gelap. Tambahkan putih.";
+const n=["merah","hijau (kuning + biru)","biru"],d=m.map((x,i)=>x-t[i]),i=d.map(Math.abs).indexOf(Math.max(...d.map(Math.abs)));
+return d[i]>0?`Terlalu banyak unsur ${n[i]}. Kurangi sedikit.`:`Kurang unsur ${n[i]}. Tambahkan sedikit.`}
+function score(){const m=mix(V.a);if(!m){toast("Geser slider dulu ya");return null}return{m,s:sim(m,V.t.rgb)}}
+function pctRecipe(A){const t=Object.values(A).reduce((a,b)=>a+b,0),o={};for(const k in A)if(A[k])o[k]=Math.round(A[k]/t*100);return o}
+
+function practice(){return `<h1>Practice</h1><p class="mut">Uji kemampuanmu tanpa resep awal.</p><h2>Free Mixing</h2><div class="grid">${TARGETS.map((t,i)=>`<div class="card"><div class="sw" style="background:${hex(t.rgb)}"></div><b>${t.n}</b> ${S.got[t.n]?"✅":""}<div><button class="btn alt" data-a="free" data-t="${i}">Coba</button></div></div>`).join("")}</div>
+<h2 style="margin-top:20px">Color Match Challenge</h2><div class="card"><p>Lihat satu warna target, lalu pilih yang paling mirip dari 4 pilihan. Satu kesempatan per soal, 5 soal.</p><button class="btn" data-a="match">Mulai Challenge</button></div>`}
+
+function newRound(){const t=TARGETS[Math.floor(Math.random()*TARGETS.length)].rgb,o=[t];
+while(o.length<4){const c=t.map(x=>Math.max(0,Math.min(255,x+(Math.random()<.5?-1:1)*(25+Math.random()*35)|0)));o.push(c)}
+const idx=[0,1,2,3].sort(()=>Math.random()-.5);return{t,o:idx.map(i=>o[i]),c:idx.indexOf(0),sel:null}}
+function match(){if(V.i>=5)return `<div class="card" style="text-align:center"><div class="big">🎯</div><h1>Skor: ${V.s} / 5</h1><p>Kamu mendapat ${V.s*5} XP.</p><button class="btn" data-a="match">Main Lagi</button><button class="btn alt" data-a="nav" data-v="practice">Kembali</button></div>`;
+return `<h1>Color Match</h1><div class="bar"><i style="width:${V.i/5*100}%"></i></div><div class="mut">Soal ${V.i+1} dari 5 · Skor ${V.s}</div><div class="card" style="margin-top:12px"><b>Target</b><div class="sw" style="background:${hex(V.t)}"></div></div>
+<div class="opts">${V.o.map((c,i)=>`<button class="opt ${V.sel!=null?(i===V.c?"ok":i===V.sel?"bad":""):""}" data-a="mpick" data-i="${i}" aria-label="Pilihan ${i+1}"><div class="sw" style="background:${hex(c)}"></div></button>`).join("")}</div>
+${V.sel!=null?`<p><b>${V.sel===V.c?"Tepat! +5 XP":"Belum tepat. Pilihan yang benar sudah ditandai hijau."}</b></p><button class="btn" data-a="mnext">Continue</button>`:""}`}
+
+function quiz(){const m=MODS[V.m],q=m.quiz[V.i];
+return `<h2>${m.t}: Quiz</h2><div class="bar"><i style="width:${V.i/m.quiz.length*100}%"></i></div><div class="mut">Pertanyaan ${V.i+1} dari ${m.quiz.length}</div>
+<div class="card" style="margin-top:12px"><h1>${q.q}</h1>${q.o.map((o,i)=>`<button class="opt ${V.sel!=null?(i===q.a?"ok":i===V.sel?"bad":""):""}" data-a="pick" data-i="${i}">${o}</button>`).join("")}
+${V.sel!=null?`<p><b>${V.sel===q.a?"Benar!":"Jawaban yang tepat: "+q.o[q.a]}</b> ${q.e}</p><button class="btn" data-a="qnext">Continue</button>`:""}</div>`}
+
+function result(){const m=MODS[V.m],n=m.quiz.length,pass=V.s>=2;
+return `<div class="card" style="text-align:center"><div class="big">${pass?"🎉":"💪"}</div><h1>Skor ${V.s} / ${n}</h1><p>${V.s} jawaban benar. ${pass?"Kamu lulus! +"+V.xp+" XP":"Belum mencapai nilai kelulusan (minimal 2 benar). Ulangi kuis atau pelajari materinya lagi."}</p>
+${pass?`<button class="btn" data-a="nav" data-v="modules">Continue Learning</button>`:`<button class="btn" data-a="quiz">Try Again</button><button class="btn alt" data-a="open" data-m="${V.m}">Pelajari Lagi</button>`}</div>`}
+
+function colors(){return `<h1>My Colors</h1>${S.colors.length?`<div class="grid">${S.colors.map(c=>`<div class="card"><div class="sw" style="background:${c.hex}"></div><b>${esc(c.n)}</b><div class="mut">${recText(c.r)}</div><button class="btn alt" data-a="det" data-id="${c.id}">Detail</button></div>`).join("")}</div>`:`<div class="card"><p>Belum ada warna tersimpan. Campur warna di Mixing Lab lalu tekan Save Color.</p><button class="btn" data-a="nav" data-v="lab">Ke Mixing Lab</button></div>`}`}
+function detail(){const c=S.colors.find(x=>x.id==V.id);if(!c)return colors();
+return `<button class="btn alt" data-a="nav" data-v="colors">← Back</button><div class="card"><div class="sw" style="background:${c.hex};height:140px"></div><h2>${esc(c.n)} <span class="mut">${c.hex.toUpperCase()}</span></h2><p><b>Resep:</b> ${recText(c.r)}</p><label>Ubah nama<br><input type="text" id="rn" value="${esc(c.n)}" maxlength="30"></label><div style="margin-top:12px"><button class="btn mint" data-a="ren" data-id="${c.id}">Save</button><button class="btn alt" data-a="del" data-id="${c.id}">Hapus</button></div></div>`}
+
+function profile(){return `<h1>Profile</h1><div class="card row"><div style="flex:0 0 80px;min-width:80px"><div class="big" aria-hidden="true">🧑‍🎨</div></div><div><h2>Pelukis Muda</h2><div>Level ${lvl()} · ${S.xp} XP</div><div class="bar"><i style="width:${S.xp%100}%"></i></div><div class="mut">${100-S.xp%100} XP lagi menuju level ${lvl()+1}</div></div></div>
+<h2>Modul selesai</h2><div class="card">${S.done.length?S.done.map(i=>`✅ ${MODS[i].t}`).join("<br>"):"Belum ada. Mulai dari Level 1!"}</div>
+<h2>Achievement</h2><div class="grid">${BADGES.map(b=>`<div class="card badge ${b.ok()?"":"off"}"><div class="big" aria-hidden="true">${b.e}</div><b>${b.n}</b><div class="mut">${b.d}</div></div>`).join("")}</div>
+<button class="btn alt" data-a="reset" style="margin-top:16px">Reset semua progres</button>`}
+
+const VIEWS={home,modules,learn,lab,practice,match,quiz,result,colors,detail,profile};
+function render(){renderNav();$("#main").innerHTML=VIEWS[V.v]();if(V.v==="lab")upd()}
+
+/* ---------- Aksi ---------- */
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&V.a){V.a[k]=+e.target.value;upd()}});
+document.addEventListener("change",e=>{if(e.target.id==="tsel")startLab(TARGETS[+e.target.value],true,false,null)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const d=b.dataset;
+switch(d.a){
+case"nav":go(d.v);break;
+case"cont":{const n=nextMod();n<0?go("modules"):go("learn",{m:n,p:0});break}
+case"daily":startLab(TARGETS[new Date().getDate()%TARGETS.length],false,true,null);break;
+case"open":{const i=+d.m;if(i===0||S.done.includes(i)||S.done.includes(i-1))go("learn",{m:i,p:0});else toast("Selesaikan modul sebelumnya dulu ya 🔒");break}
+case"nextp":V.p++;render();scrollTo(0,0);break;
+case"prev":V.p>0?(V.p--,render()):go("modules");break;
+case"prac":startLab(TARGETS[MODS[V.m].tg],true,false,V.m);break;
+case"free":startLab(TARGETS[+d.t],false,true,null);break;
+case"rs":V.a=V.guided?Object.assign({},V.t.r):{};render();break;
+case"cmp":{const r=score();if(!r)break;$("#fb").innerHTML=`<div class="card"><h3>Kemiripan: ${r.s}%</h3><div class="bar"><i style="width:${r.s}%"></i></div><p>${r.s>=90?"Sangat mirip! 🎉":r.s>=75?"Hampir sama.":"Masih jauh."} ${r.s<90?advice(r.m,V.t.rgb):""}</p></div>`;break}
+case"sub":{const r=score();if(!r)break;const ok=r.s>=85,first=ok&&!S.got[V.t.n];if(first){S.got[V.t.n]=1;addXP(10)}
+$("#fb").innerHTML=`<div class="card"><h3>Kemiripan: ${r.s}% ${ok?"✅":""}</h3><div class="bar"><i style="width:${r.s}%"></i></div><p>${ok?"Berhasil!"+(first?" +10 XP":""):"Belum cukup (minimal 85%). "+advice(r.m,V.t.rgb)}</p></div>`;break}
+case"sv":{const m=mix(V.a);if(!m){toast("Campur warna dulu ya");break}S.colors.push({id:Date.now(),n:V.t.n+" #"+(S.colors.length+1),rgb:m,hex:hex(m),r:pctRecipe(V.a)});save();toast("Warna tersimpan di My Colors ✅");break}
+case"quiz":go("quiz",{m:V.m,i:0,s:0,sel:null});break;
+case"pick":{if(V.sel!=null)break;V.sel=+d.i;if(V.sel===MODS[V.m].quiz[V.i].a)V.s++;render();break}
+case"qnext":{const m=MODS[V.m];if(V.i+1<m.quiz.length){V.i++;V.sel=null;render();break}
+const pass=V.s>=2,first=pass&&!S.done.includes(V.m),xp=V.s*10+(first?20:0);if(first)S.done.push(V.m);addXP(xp);
+go("result",{m:V.m,s:V.s,xp});if(first)modal(V.m);break}
+case"match":go("match",Object.assign({i:0,s:0},newRound()));break;
+case"mpick":{if(V.sel!=null)break;V.sel=+d.i;if(V.sel===V.c){V.s++;addXP(5)}render();break}
+case"mnext":{V.i++;Object.assign(V,newRound());render();break}
+case"det":go("detail",{id:d.id});break;
+case"ren":{const c=S.colors.find(x=>x.id==d.id),v=$("#rn").value.trim();if(c&&v){c.n=v;save();toast("Nama diperbarui ✅")}break}
+case"del":S.colors=S.colors.filter(x=>x.id!=d.id);save();go("colors");toast("Warna dihapus");break;
+case"reset":if(confirm("Hapus semua progres dan warna tersimpan?")){S={xp:0,done:[],colors:[],got:{}};save();go("home")}break;
+case"close":document.querySelector(".modal").remove();break}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=document.querySelector(".modal");m&&m.remove()}});
+function modal(i){const all=S.done.length===MODS.length,d=document.createElement("div");d.className="modal";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
+d.innerHTML=`<div class="card"><div class="big">🌟</div><h1>Level Completed!</h1><p>${MODS[i].t} selesai.${i===0?" Badge First Color didapat!":""}${all?" Badge Mixing Master didapat!":""}</p><button class="btn" data-a="close">Lanjut</button></div>`;document.body.appendChild(d)}
+render();
+</script>
+</body>
+</html>
